@@ -65,4 +65,43 @@
     <string name="wine_4_name">Espumante Brut Agnello</string>
     <string name="wine_4_region">Pinto Bandeira, BR</string>
     <string name="wine_4_price">R$ 118</string>
+    <!-- Estoque (Room) -->
+    <string name="home_estoque_content_description">Estoque</string>
+    <string name="estoque_titulo">Estoque</string>
+    <string name="estoque_vazio">Nenhum produto cadastrado. Toque em + para adicionar.</string>
+    <string name="estoque_novo_produto">Novo produto</string>
+    <string name="estoque_editar">Editar</string>
+    <string name="estoque_excluir">Excluir</string>
+    <string name="estoque_cancelar">Cancelar</string>
+    <string name="estoque_excluir_titulo">Excluir produto?</string>
+    <string name="estoque_excluir_mensagem">\"%1$s\" será removido do estoque. Esta ação não pode ser desfeita.</string>
+    <string name="estoque_esgotado">Esgotado</string>
+    <string name="estoque_quantidade">Estoque: %1$d un.</string>
+
+    <string name="categoria_vinho">Vinho</string>
+    <string name="categoria_acessorio">Acessório</string>
+
+    <string name="produto_form_novo">Novo produto</string>
+    <string name="produto_form_editar">Editar produto</string>
+    <string name="produto_form_categoria">Categoria</string>
+    <string name="produto_form_tipo">Tipo de vinho</string>
+    <string name="produto_form_nome">Nome</string>
+    <string name="produto_form_uva">Uva</string>
+    <string name="produto_form_pais">País</string>
+    <string name="produto_form_regiao">Região (opcional)</string>
+    <string name="produto_form_safra">Safra (opcional)</string>
+    <string name="produto_form_teor">Teor alcoólico (%)</string>
+    <string name="produto_form_volume">Volume (ml)</string>
+    <string name="produto_form_preco">Preço (R$)</string>
+    <string name="produto_form_estoque">Quantidade em estoque</string>
+    <string name="produto_form_caracteristicas">Características (opcional)</string>
+    <string name="produto_form_descricao">Descrição (opcional)</string>
+    <string name="produto_form_salvar">Salvar</string>
+
+    <string name="erro_obrigatorio">Campo obrigatório</string>
+    <string name="erro_preco">O preço não pode ser negativo</string>
+    <string name="erro_estoque">Informe um número inteiro, 0 ou maior</string>
+    <string name="erro_teor">O teor deve estar entre 0 e 25</string>
+    <string name="erro_volume">O volume deve ser maior que 0</string>
+    <string name="erro_safra">A safra deve estar entre 1900 e 2100</string>
 </resources>

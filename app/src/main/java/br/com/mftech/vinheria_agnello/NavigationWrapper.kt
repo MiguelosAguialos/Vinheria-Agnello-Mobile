@@ -9,6 +9,8 @@ import androidx.navigation3.ui.NavDisplay
 import br.com.mftech.vinheria_agnello.screen.HomeScreen
 import br.com.mftech.vinheria_agnello.screen.LoginScreen
 import br.com.mftech.vinheria_agnello.screen.SignupScreen
+import br.com.mftech.vinheria_agnello.ui.estoque.EstoqueScreen
+import br.com.mftech.vinheria_agnello.ui.estoque.ProdutoFormScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -17,6 +19,11 @@ data object Home: NavKey
 data object Login: NavKey
 @Serializable
 data object Signup: NavKey
+@Serializable
+data object Estoque: NavKey
+// produtoId nulo = cadastro de produto novo; com valor = edição
+@Serializable
+data class ProdutoForm(val produtoId: Long? = null): NavKey
 @Serializable
 data object Error: NavKey
 
@@ -49,7 +56,7 @@ fun NavigationWrapper(){
         entryProvider = { key ->
             when(key){
                 is Home -> NavEntry(key){
-                    HomeScreen()
+                    HomeScreen(onAbrirEstoque = { navigateTo(Estoque) })
                 }
                 is Login -> NavEntry(key){
                     LoginScreen(
@@ -60,6 +67,19 @@ fun NavigationWrapper(){
                 is Signup -> NavEntry(key){
                     SignupScreen(
                         navigateToLogin = { navigateTo(Login) }
+                    )
+                }
+                is Estoque -> NavEntry(key){
+                    EstoqueScreen(
+                        onVoltar = { backStack.removeLastOrNull() },
+                        onNovo = { backStack.add(ProdutoForm()) },
+                        onEditar = { id -> backStack.add(ProdutoForm(id)) }
+                    )
+                }
+                is ProdutoForm -> NavEntry(key){
+                    ProdutoFormScreen(
+                        produtoId = key.produtoId,
+                        onVoltar = { backStack.removeLastOrNull() }
                     )
                 }
                 else -> NavEntry(key = Error){

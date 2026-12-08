@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.LocalBar
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
@@ -72,7 +73,7 @@ private val categoryLabelRes = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onAbrirEstoque: () -> Unit = {}) {
     var busca by remember { mutableStateOf("") }
     var categoriaSelecionada by remember { mutableIntStateOf(0) }
 
@@ -84,6 +85,12 @@ fun HomeScreen() {
             AgnelloTopAppBar(
                 title = stringResource(R.string.home_top_bar_title),
                 actions = {
+                    IconButton(onClick = onAbrirEstoque) {
+                        Icon(
+                            Icons.Filled.Inventory2,
+                            contentDescription = stringResource(R.string.home_estoque_content_description)
+                        )
+                    }
                     IconButton(onClick = { /* tela do carrinho: fora do escopo deste protótipo */ }) {
                         Icon(
                             Icons.Filled.ShoppingCart,

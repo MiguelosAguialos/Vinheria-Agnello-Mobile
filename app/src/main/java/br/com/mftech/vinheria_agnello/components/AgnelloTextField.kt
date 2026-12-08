@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
  * @param trailingIcon conteúdo exibido à direita do campo (opcional, ex: um IconButton).
  * @param readOnly quando true, o campo não aceita digitação (útil combinado com
  * um trailingIcon que abre um seletor, ex: data de nascimento).
+ * @param errorMessage mensagem de erro exibida abaixo do campo (opcional); quando
+ * presente, o campo também fica destacado como inválido.
  */
 @Composable
 fun AgnelloTextField(
@@ -34,6 +36,7 @@ fun AgnelloTextField(
     trailingIcon: @Composable (() -> Unit)? = null,
     singleLine: Boolean = true,
     readOnly: Boolean = false,
+    errorMessage: String? = null,
     keyboardType: KeyboardType = KeyboardType.Text,
     visualTransformation: VisualTransformation = VisualTransformation.None
 ) {
@@ -46,6 +49,8 @@ fun AgnelloTextField(
         trailingIcon = trailingIcon,
         singleLine = singleLine,
         readOnly = readOnly,
+        isError = errorMessage != null,
+        supportingText = errorMessage?.let { { Text(it) } },
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         visualTransformation = visualTransformation,
         modifier = modifier,
